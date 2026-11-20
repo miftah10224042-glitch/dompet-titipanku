@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DompetKu - Kelola Keuangan Pribadi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+</head>
+<body class="auth-wrapper d-flex align-items-center justify-content-center p-3 p-md-4">
+
+<div class="container" style="max-width: 960px;">
+    <div class="row g-0 auth-container">
+        
+        <!-- Kolom Kiri: Visual & Branding -->
+        <div class="col-lg-5 auth-banner p-4 p-md-5 d-none d-lg-flex flex-column justify-content-between">
+            <div class="auth-banner-circle" style="width: 220px; height: 220px; top: -60px; right: -60px;"></div>
+            <div class="auth-banner-circle" style="width: 150px; height: 150px; bottom: 40px; left: -50px;"></div>
+
+            <div class="position-relative">
+                <div class="d-flex align-items-center gap-2 mb-4">
+                    <div class="bg-white text-primary rounded-3 d-flex align-items-center justify-content-center shadow-sm" style="width: 42px; height: 42px;">
+                        <i class="bi bi-wallet2 fs-4"></i>
+                    </div>
+                    <span class="fs-4 fw-bold tracking-tight">DompetKu</span>
+                </div>
+                <h3 class="fw-bold lh-base mb-3">Kendalikan Setiap Rupiah dengan Cerdas.</h3>
+                <p class="text-white-50 small mb-0">
+                    Catat pemasukan dan pengeluaran harian, pantau grafik rasio keuangan, dan amankan data Anda kapan saja.
+                </p>
+            </div>
+
+            <div class="position-relative d-flex flex-column gap-3 mt-4">
+                <div class="glass-badge d-flex align-items-center gap-3">
+                    <i class="bi bi-pie-chart-fill fs-4 text-info"></i>
+                    <div>
+                        <div class="fw-semibold small">Visualisasi Grafik Otomatis</div>
+                        <div class="text-white-50" style="font-size: 0.75rem;">Pantau perbandingan arus kas real-time</div>
+                    </div>
+                </div>
+                <div class="glass-badge d-flex align-items-center gap-3">
+                    <i class="bi bi-shield-check fs-4 text-warning"></i>
+                    <div>
+                        <div class="fw-semibold small">100% Privat & Offline Ready</div>
+                        <div class="text-white-50" style="font-size: 0.75rem;">Tersimpan aman di browser + fitur Backup</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kolom Kanan: Form Login & Register -->
+        <div class="col-lg-7 p-4 p-sm-5 bg-white d-flex flex-column justify-content-center">
+            <div class="d-flex d-lg-none align-items-center gap-2 mb-3 text-primary">
+                <i class="bi bi-wallet2 fs-3"></i>
+                <span class="fs-4 fw-bold">DompetKu</span>
+            </div>
+
+            <div class="mb-4">
+                <h3 class="fw-bold text-dark mb-1" id="form-title">Selamat Datang Kembali</h3>
+                <p class="text-muted small mb-0" id="form-subtitle">Silakan masuk ke akun Anda untuk mengelola keuangan.</p>
+            </div>
+
+            <div id="alert-box"></div>
+
+            <!-- Form Login -->
+            <form id="login-form">
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold text-secondary">Username atau Email</label>
+                    <div class="input-group custom-input-group">
+                        <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                        <input type="text" id="login-identifier" class="form-control" placeholder="Masukkan username atau email" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold text-secondary">Password</label>
+                    <div class="input-group custom-input-group">
+                        <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                        <input type="password" id="login-password" class="form-control" placeholder="Masukkan password Anda" required>
+                        <button type="button" class="btn-toggle-pw" onclick="togglePassword('login-password', this)" title="Lihat / Sembunyikan Password">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-gradient w-100">
+                    Masuk ke Dashboard <i class="bi bi-arrow-right-short fs-5 align-middle"></i>
+                </button>
+
+                <p class="text-center text-muted small mt-4 mb-0">
+                    Belum punya akun? <a href="#" class="text-primary text-decoration-none fw-bold" onclick="toggleForm('register'); return false;">Daftar Akun Gratis</a>
+                </p>
+            </form>
+
+            <!-- Form Register -->
+            <form id="register-form" class="d-none">
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label small fw-semibold text-secondary">Username</label>
+                        <div class="input-group custom-input-group">
+                            <span class="input-group-text"><i class="bi bi-person-plus-fill"></i></span>
+                            <input type="text" id="reg-username" class="form-control" placeholder="Contoh: budi123" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-semibold text-secondary">No. Telepon / WA</label>
+                        <div class="input-group custom-input-group">
+                            <span class="input-group-text"><i class="bi bi-telephone-fill"></i></span>
+                            <input type="tel" id="reg-phone" class="form-control" placeholder="08123456789" pattern="[0-9+]{8,15}" title="Masukkan nomor telepon yang valid (8-15 angka)" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold text-secondary">Alamat Email</label>
+                    <div class="input-group custom-input-group">
+                        <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+                        <input type="email" id="reg-email" class="form-control" placeholder="nama@email.com" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold text-secondary">Buat Password</label>
+                    <div class="input-group custom-input-group">
+                        <span class="input-group-text"><i class="bi bi-shield-lock-fill"></i></span>
+                        <input type="password" id="reg-password" class="form-control" placeholder="Minimal 4 karakter" minlength="4" required>
+                        <button type="button" class="btn-toggle-pw" onclick="togglePassword('reg-password', this)" title="Lihat / Sembunyikan Password">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-gradient w-100">
+                    Buat Akun Sekarang <i class="bi bi-check2-circle ms-1"></i>
+                </button>
+
+                <p class="text-center text-muted small mt-4 mb-0">
+                    Sudah punya akun? <a href="#" class="text-primary text-decoration-none fw-bold" onclick="toggleForm('login'); return false;">Masuk di sini</a>
+                </p>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
