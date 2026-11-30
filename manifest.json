@@ -1,7 +1,7 @@
 {
-  "name": "DompetKu - Pengontrol Keuangan Pribadi",
+  "name": "DompetKu Titipan - Catatan Titip & Ambil Per Orang",
   "short_name": "DompetKu",
-  "description": "Aplikasi pencatat uang masuk, keluar, dan target tabungan pribadi.",
+  "description": "Aplikasi pencatat uang titip dan ambil dengan laci penyimpanan terpisah per orang.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0f172a",
